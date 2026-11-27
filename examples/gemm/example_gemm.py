@@ -39,7 +39,14 @@ def main():
 
     c = kernel(a, b)
 
-    ref_c = a @ b
+    # Match the TileLang kernel's FP32 accumulation: do not truncate
+    # intermediate FP16 GEMM reductions in the PyTorch reference.
+    previous_reduction = torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction
+    try:
+        torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
+        ref_c = a @ b
+    finally:
+        torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = previous_reduction
 
     print("c:")
     print(c)
