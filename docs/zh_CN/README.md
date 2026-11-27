@@ -1,13 +1,16 @@
 # TileLang 中文学习文档
 
-这里收录学习路线中推荐阅读的四篇文档的完整中文译文。
+这里收录学习路线中推荐阅读的文档的完整中文译文。
 
 译文基于本地仓库提交 `c58a86f02b456fc3618b0dd86e66d52a0d0f49f7`，翻译日期为 2026 年 10 月 26 日。正文、表格和注意事项已翻译；代码块中的代码、注释、命令、示例输出和目录树保留原样，便于与英文原文对照。每篇译文开头都提供了英文原文链接。
+
+上述版本说明适用于原有的四篇译文。2026 年 11 月 26 日新增的[Tile Language 简介](get_started/overview.md)依据当时的本地原文翻译，具体说明见该文开头。
 
 ## 建议阅读顺序
 
 | 顺序 | 中文文档 | 学习重点 |
 | --- | --- | --- |
+| 入门导读 | [Tile Language 简介](get_started/overview.md) | 三层编程接口、编译流程、tile 编程模型、共享内存与 fragment |
 | 1 | [语言基础](programming_guides/language_basics.md) | 内核定义、计算网格、循环、存储空间、数据搬运和 JIT |
 | 2 | [软件流水线标注](programming_guides/software_pipeline.md) | 自动流水线、手动 `stage` / `order` 标注，以及标量 `Bind` 的处理规则 |
 | 3 | [IR 降低过程跟踪：IR Lower Trace](tools/lower_trace.md) | 查看各个编译 pass 前后的 IR，理解代码生成和编辑后重新编译流程 |

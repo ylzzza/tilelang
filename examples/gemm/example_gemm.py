@@ -29,6 +29,9 @@ def matmul(A, B, block_M, block_N, block_K, dtype=T.float16, accum_dtype=T.float
 def main():
     kernel = matmul.compile(M=1024, N=1024, K=1024, block_M=128, block_N=128, block_K=32)
 
+    print("\n=== matmul: generated kernel source ===", flush=True)
+    print(kernel.get_kernel_source(), flush=True)
+
     import torch
 
     a = torch.randn(1024, 1024).cuda().half()
@@ -44,11 +47,7 @@ def main():
     print(ref_c)
 
     torch.testing.assert_close(c, ref_c, rtol=1e-2, atol=1e-2)
-    print("All check passed.")
-
-    # Get CUDA Source
-    print("CUDA Source:")
-    print(kernel.get_kernel_source())
+    print("[PASS] matmul (M=N=K=1024): 运行成功，结果与 PyTorch 一致。", flush=True)
 
     # benchmark
     profiler = kernel.get_profiler()

@@ -21,6 +21,10 @@ Tile Language (**tile-lang**) is a concise domain-specific language designed to 
 
 <img src="./images/MatmulExample.png" alt="TileLang tiled matrix multiplication example" />
 
+## 中文学习笔记
+
+[TileLang 学习计划](<TileLang 学习计划.md>) · [GPU 存储分布与硬件参数：4060 Ti / 5090 / RTX PRO 6000](<../operator_learn/docs/GPU 存储分布与硬件参数.md>)
+
 ## Latest News
 
 - **2026-09-30 — [Ascend 950 backend](./tilelang/ascend/README.md):** TileLang now officially supports Huawei Ascend 950 NPUs with native code generation, automatic scheduling and synchronization, SIMD/SIMT vector programming, etc. Explore the Ascend examples for GEMM, FlashAttention, and more.

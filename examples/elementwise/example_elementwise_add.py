@@ -33,12 +33,20 @@ def elementwise_add(A, B, block_M, block_N, in_dtype, out_dtype, threads):
 
 
 def main(M=1024, N=1024):
+    # Compile explicitly so we can inspect the generated kernel before running it.
+    kernel = elementwise_add.compile(
+        M=M, N=N, block_M=32, block_N=32, threads=128, in_dtype=T.float32, out_dtype=T.float32
+    )
+    print("\n=== elementwise_add: generated kernel source ===", flush=True)
+    print(kernel.get_kernel_source(), flush=True)
+
     a = torch.randn(M, N, dtype=torch.float32, device="cuda")
     b = torch.randn(M, N, dtype=torch.float32, device="cuda")
 
-    out = elementwise_add(a, b, block_M=32, block_N=32, threads=128, in_dtype=T.float32, out_dtype=T.float32)
+    out = kernel(a, b)
 
     torch.testing.assert_close(out, ref_program(a, b), rtol=1e-2, atol=1e-2)
+    print(f"[PASS] elementwise_add ({M} x {N}): 运行成功，结果与 PyTorch 一致。", flush=True)
 
 
 def run_regression_perf():

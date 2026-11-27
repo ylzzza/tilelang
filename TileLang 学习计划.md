@@ -26,11 +26,13 @@ repo: ~/code/personal/ai/tilelang
 
 ## 阶段 0：前置知识
 
+硬件图解与参数参考：[GPU 存储分布与硬件参数：4060 Ti / 5090 / RTX PRO 6000](<../operator_learn/docs/GPU 存储分布与硬件参数.md>) · [执行模型总结：SM、Warp 与线程组织](<../operator_learn/docs/GPU 执行模型：SM、Warp 与线程组织.md>)
+
 - [ ] GPU 执行模型：Grid / Block / Warp / Thread，SM、Shared Memory、寄存器 → [学习笔记：GPU 执行模型入门](<GPU 执行模型入门.md>)
 - [ ] 内存层级与访存优化：coalescing、bank conflict、L2 → [学习笔记：GPU 内存层级与访存优化](<GPU 内存层级与访存优化.md>)
 - [ ] Tensor Core / MMA 基本概念（`mma.sync`、`wgmma`、TMA 了解即可） → [学习笔记：Tensor Core 与 MMA 入门](<Tensor Core 与 MMA 入门.md>)
-- [ ] TVM 基础：`PrimFunc`、`IRModule`、`Buffer`、TIR Stmt/Expr、Pass 机制
-- [ ] 对比阅读：Triton 的编程模型（tile 级别抽象），理解 TileLang 定位
+- [ ] TVM 基础：`PrimFunc`、`IRModule`、`Buffer`、TIR Stmt/Expr、Pass 机制 → [学习笔记：TVM 基础与 TIR 入门](<TVM 基础与 TIR 入门.md>)
+- [ ] 对比阅读：Triton 的编程模型（tile 级别抽象），理解 TileLang 定位 → [学习笔记：Triton 与 TileLang 编程模型对比](<Triton 与 TileLang 编程模型对比.md>)
 
 ## 阶段 1：上手使用
 

@@ -45,6 +45,9 @@ def matmul_add_relu(A, B, C, block_M, block_N, block_K, dtype=T.float16, accum_d
 def main(M=1024, N=1024, K=1024):
     kernel = matmul_add_relu.compile(M=M, N=N, K=K, block_M=128, block_N=128, block_K=32)
 
+    print("\n=== matmul_add_relu: generated kernel source ===", flush=True)
+    print(kernel.get_kernel_source(), flush=True)
+
     a = torch.randn(M, K, device="cuda", dtype=torch.float16)
     b = torch.randn(K, N, device="cuda", dtype=torch.float16)
     c = torch.randn(M, N, device="cuda", dtype=torch.float16)
@@ -58,10 +61,7 @@ def main(M=1024, N=1024, K=1024):
     print(ref_d)
 
     torch.testing.assert_close(d, ref_d, rtol=1e-2, atol=1e-2)
-    print("All checks passed.")
-
-    print("CUDA Source:")
-    print(kernel.get_kernel_source())
+    print(f"[PASS] matmul_add_relu (M={M}, N={N}, K={K}): 运行成功，结果与 PyTorch 一致。", flush=True)
 
     profiler = kernel.get_profiler()
     latency = profiler.do_bench(backend="cupti")
